@@ -1,0 +1,24 @@
+# --- Godot 4 ---
+# import cache, editor state, export credentials
+.godot/
+# exported games (.exe, web)
+build/
+/android/
+*.tmp
+# .NET / C# (only if you ever switch to the .NET build)
+.mono/
+data_*/
+mono_crash.*.json
+
+# --- JetBrains Rider ---
+.idea/
+*.iml
+*.DotSettings.user
+.vs/
+*.user
+
+# --- Other editors / OS ---
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

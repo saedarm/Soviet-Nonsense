@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/walker.gd" id="1_walker"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
+sky_top_color = Color(0.16, 0.21, 0.32, 1)
+sky_horizon_color = Color(0.46, 0.5, 0.55, 1)
+ground_bottom_color = Color(0.1, 0.11, 0.1, 1)
+ground_horizon_color = Color(0.46, 0.5, 0.55, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("Sky_mat")
+
+[sub_resource type="Environment" id="Env_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_energy = 0.8
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.46, 0.5, 0.55, 1)
+fog_density = 0.006
+
+[sub_resource type="WorldBoundaryShape3D" id="Shape_floor"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_mud"]
+albedo_color = Color(0.2, 0.22, 0.15, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="Mesh_ground"]
+material = SubResource("Mat_mud")
+size = Vector2(1200, 1200)
+
+[node name="World" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="." groups=["sun"]]
+transform = Transform3D(0.825336, 0.000000, -0.564642, -0.384882, 0.731689, -0.562581, 0.413143, 0.681639, 0.603889, 0, 40, 0)
+light_color = Color(0.86, 0.8, 0.74, 1)
+shadow_enabled = true
+directional_shadow_max_distance = 250.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("Shape_floor")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("Mesh_ground")
+
+[node name="Walker" type="Node3D" parent="."]
+script = ExtResource("1_walker")

@@ -42,6 +42,34 @@ npm run mux          # -> out/walking_block_1080p30.mp4
 Other tools: `node tools/shot.mjs --shots f_hero --ts 13.4 --mb 4 --prefix x` (stills),
 `npm run storyboard` (contact sheet of the timeline).
 
+## The game: Climb the Block
+[`climb-the-block/`](climb-the-block/) turns the walking block into a playable third-person climbing game,
+built in **Godot 4.8** (GDScript) so it runs at full frame rate and exports to a single Windows `.exe`
+(or the web). You start in the mud as the block walks toward you and have to reach the roof.
+
+| | |
+|---|---|
+| ![climbing the facade](docs/game_facade.jpg) | ![stomp warning](docs/game_stomp.jpg) |
+
+How the film project became a game:
+- **The walk is the same.** `src/gait.js` (the stateless walk cycle and the leg IK) is ported line for line to
+  `climb-the-block/scripts/gait.gd`, so the block moves exactly as it does in the film, every run.
+- **The geometry is new and simple.** The film's 5.4 million triangles are far too heavy to play on, so the
+  game rebuilds the block from boxes: placeholder art for now, waiting on a stylised art pass. Each part is
+  a moving physics body, so standing on a foot or a balcony carries you along.
+- **Readable climbing rules.** Orange is climbable (legs, chassis, drainpipes, balcony rails, a ledge), grey
+  concrete isn't. A grip meter drains while you hang and refills while you stand; the knee caps and
+  balconies are rest spots.
+- **Hazards.** A red ring shrinks onto where each foot will land (with a hydraulic whine) and getting caught
+  under it is fatal; holding a leg when it stomps costs grip; shuttered windows rattle, then slam open and
+  fling you off the wall; long falls kill.
+- **A real game around it.** Checkpoints saved to disk, Easy / Normal / Hard plus an infinite-grip assist,
+  title / pause / settings menus with key remapping, controller support and rumble.
+
+Play it, build it, set up Rider: [climb-the-block/BUILDING.md](climb-the-block/BUILDING.md). How it plays and
+the roadmap: [climb-the-block/README.md](climb-the-block/README.md). Drop your own music in
+[`climb-the-block/music/`](climb-the-block/music/README.md).
+
 ## Layout
 - `src/main.js` – scene bootstrap, lights, module loader, deterministic frame rendering
 - `src/post.js` – ambient occlusion, height fog + sky, depth of field, bloom, grade, film grain, motion-blur accumulation
@@ -53,11 +81,12 @@ Other tools: `node tools/shot.mjs --shots f_hero --ts 13.4 --mb 4 --prefix x` (s
 - `src/mods/fx.js`, `src/mods/atmo.js` – footfall debris and spray, fog banks, smoke, rain, birds
 - `src/mods/README.md` – the module contract the agents worked from
 - `tools/` – capture, render, soundtrack and encode scripts
+- `climb-the-block/` – the Godot game (its own project; open `climb-the-block/project.godot` in Godot)
 
 Everything is a pure function of time, so any frame can be rendered in any order.
 
 ## Licence
-Code: MIT (see [LICENSE](LICENSE)).
+Code: MIT (see [LICENSE](LICENSE)), including the game in `climb-the-block/`.
 Audio: third-party, under its own licences — music "The Long Dark" by Scott Buckley, released under
 CC-BY 4.0 (www.scottbuckley.com.au); sound effects from freesound.org under CC0. Details in
 [audio/CREDITS.md](audio/CREDITS.md).
